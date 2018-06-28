@@ -52,31 +52,25 @@ Wi2MeRecherche's command files obey the json syntax, and follow the structure be
 
 ```
 {                                                                                                
-        "loopers":{
-                "bleWrite":{
-                        "command":{
-                                "module":"telecom.wi2meCore.model.bluetoothCommands.BLEWriteGPSToCharacteristicCommand",
+        "loopers":{ #This entry is always called this way
+                "<name_of_first_looper>":{ #This defines a first command looper
+                        "command":{ #This precise a new command is defined
+                                "module":"path.to.java.module.of.command", 
                                 "params": {
-                                                "device_address": "24:0A:C4:00:CC:A0",
-                                                "service_uuid": "30323631-3331-3130-3237-303330353137",
-                                                "characteristic_uuid": "35353138-3738-3634-3235-333033353134"
+                                                "<name_of_parameter>": "<value_of_parameter",
+                                                "<name_of_parameter>2": "<value_of_parameter2",
                                 }
                         },
                         "command":{
-                                "module":"telecom.wi2meCore.model.SleepCommand",
-                                "params": {
-                                        "sleep_ms":"10000"
-                                }
+                                "module":"java.path.to.other.module", #Some commands do not have parameters
                         }
                 },
-                "bleRead":{
-                        "command":{
-                                "module":"telecom.wi2meCore.model.bluetoothCommands.BLEReadCharacteristicCommand",
+                "<name_of_second_looper>":{ #This defines a second command looper, that will be executed in parallel of the first
+                        "command":{ #This precise a new command is defined
+                                "module":"path.to.java.module.of.command", 
                                 "params": {
-                                                "device_address": "24:0A:C4:00:CC:A0",
-                                                "service_uuid": "38303434-3533-3331-3631-323235363132",
-                                                "characteristic_uuid": "38353731-3338-3736-3936-323131343935",
-                                                "backoff_on_null":"4000"
+                                                "<name_of_parameter>": "<value_of_parameter",
+                                                "<name_of_parameter>2": "<value_of_parameter2",
                                 }
                         }
                 }
