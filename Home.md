@@ -41,6 +41,8 @@ The following commands are available :
 
 Many of these commands require parameters in order to run. These parameters are given to the command's constructor in the java code, or specified in the json command file, as specified in the [Wi2MeRecherche Command files section](https://github.com/tkerdonc/wi2me/wiki#wi2merecherche-command-files)
 
+Implementing a new command is done by inheriting the WirelessNetworkCommand object and implementing its function. A simple example to start with could be the SleepCommand.
+
 ## Wi2MeRecherche Command files
 
 Wi2MeRecherche does not have a fixed behavior, but instead, parses a json file at startup in order to detect which commands must be performed, and in what order.
@@ -81,3 +83,15 @@ Wi2MeRecherche's command files obey the json syntax, and follow the structure be
 
 ### Shipped command files
 
+Command files can be written by hand, but Wi2MeRecherche ships with some [predefined command files](https://github.com/tkerdonc/wi2me/tree/master/Wi2MeRecherche/assets/commandLoops)
+
+| Command File | Description |
+|--------------|-------------|
+|ble_counter.json| Connects to a ble device, writes a counter to a ble characteristic, while reading from another characteristic in a second looper |
+|ble.json|Connects to a ble device, writes gps coordinates to a ble characteristic, while reading from another characteristic in a second looper |
+|cellmon.json|Connects to a cellular network and download a file to stay associated, while monitoring the signal level|
+|defconf.json| Same behaviour as wi2me user, scans for wifi access points, connects to the best one by selecting community networks in priority, download, then upload a file. Then performs the same operations over cellular network|
+|emulated_connections.json|Requires a rooted device with a binary of the unix tool **iw**. Scans for access points, pretends to pick the best one, then unicast scans on its frequency to monitor its rssi every 100ms |
+|passiveScan.json|Continuously performs passive wifi scans, relying on beacons|
+|scan.json|Continuously performs wifi scans|
+|wifidata.json|Connects to a wifi access points, and download a file|
