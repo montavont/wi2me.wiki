@@ -21,6 +21,7 @@ Commands are operations that can be performed by a wi2me application. They are s
 
 Commands can be specific to one of the wi2me application, but most of them are implemented in the [Wi2MeCore](https://github.com/tkerdonc/wi2me/tree/master/Wi2MeCore/src/telecom/wi2meCore/model) library.
 The following commands are available :
+
 | Command                              | Description                                      |
 |--------------------------------------|--------------------------------------------------|
 |BLEReadCharacteristicCommand          |Read a characteristic over BLE                    |
