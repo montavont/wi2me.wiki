@@ -50,7 +50,7 @@ That command file can be specified in the application's preference menu, with th
 
 Wi2MeRecherche's command files obey the json syntax, and follow the structure below : 
 
-`
+```
 {                                                                                                
         "loopers":{
                 "bleWrite":{
@@ -82,10 +82,7 @@ Wi2MeRecherche's command files obey the json syntax, and follow the structure be
                 }
         }
 }
-
-
-
-`
+```
 
 
 ### Shipped command files
