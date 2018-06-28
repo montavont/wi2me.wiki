@@ -6,7 +6,7 @@ Wi2Me was designed to be modular, and reusable in experiments that had little in
 
 ### Services
 
-Services are generally implemented in the Wi2MeCore library. They are used to connect the application to an aspect of the system, such as a network interface, or a state of the phones. The following services are implemented :
+Services are generally implemented in the [Wi2MeCore](Wi2MeCore/src/telecom/wi2meCore/controller/services/) library. They are used to connect the application to an aspect of the system, such as a network interface, or a state of the phones. The following services are implemented :
 
 | Service | Description |
 |---------|-------------|
