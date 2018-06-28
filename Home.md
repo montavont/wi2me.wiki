@@ -42,3 +42,46 @@ The following commands are available :
 Many of these commands require parameters in order to run. These parameters are given to the command's constructor in the java code, or specified in the json command file, as specified in the [Wi2MeRecherche Command files section](https://github.com/tkerdonc/wi2me/wiki#wi2merecherche-command-files)
 
 ## Wi2MeRecherche Command files
+
+Wi2MeRecherche does not have a fixed behavior, but instead, parses a json file at startup in order to detect which commands must be performed, and in what order.
+That command file can be specified in the application's preference menu, with the **COMMAND_FILE** entry
+
+### Command file structure
+
+Wi2MeRecherche's command files obey the json syntax, and follow the structure below : 
+
+`{                                                                                                `
+        `"loopers":{`
+                `"bleWrite":{`
+                        `"command":{`
+                                `"module":"telecom.wi2meCore.model.bluetoothCommands.BLEWriteGPSToCharacteristicCommand",`
+                                `"params": {`
+                                                `"device_address": "24:0A:C4:00:CC:A0",`
+                                                `"service_uuid": "30323631-3331-3130-3237-303330353137",`
+                                                `"characteristic_uuid": "35353138-3738-3634-3235-333033353134"`
+                                `}`
+                        `},`
+                        `"command":{`
+                                `"module":"telecom.wi2meCore.model.SleepCommand",`
+                                `"params": {`
+                                        `"sleep_ms":"10000"`
+                                `}`
+                        `}`
+                `},`
+                `"bleRead":{`
+                        `"command":{`
+                                `"module":"telecom.wi2meCore.model.bluetoothCommands.BLEReadCharacteristicCommand",`
+                                `"params": {`
+                                                `"device_address": "24:0A:C4:00:CC:A0",`
+                                                `"service_uuid": "38303434-3533-3331-3631-323235363132",`
+                                                `"characteristic_uuid": "38353731-3338-3736-3936-323131343935",`
+                                                `"backoff_on_null":"4000"`
+                                `}`
+                        `}`
+                `}`
+        `}`
+`}`
+
+
+### Shipped command files
+
